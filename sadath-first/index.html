@@ -340,22 +340,33 @@
       .door-panel { transition:transform 900ms cubic-bezier(.22,.61,.36,1),opacity 180ms ease !important; }
       .cover-screen.is-open { transition:opacity 620ms ease,visibility 0s linear 620ms !important; }
     }
+    /* Reference-inspired hanging petals, rendered in the invitation's antique gold. */
+    .hero::after,.section::after,.closing::after {
+      content:""; position:absolute; z-index:0; inset:0 0 auto; height:86px; pointer-events:none; opacity:.54;
+      background-repeat:no-repeat; background-position:top center; background-size:100% 100%;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 110' fill='none'%3E%3Cg stroke='%23d8b76b' stroke-opacity='.78' stroke-width='1.2'%3E%3Cpath d='M25 0v27q0 13 12 13t12-13V0M130 0v44q0 12 11 12t11-12V0M275 0v24q0 12 11 12t11-12V0M450 0v52q0 12 11 12t11-12V0M625 0v24q0 12 11 12t11-12V0M770 0v44q0 12 11 12t11-12V0M850 0v27q0 13 12 13t12-13V0'/%3E%3C/g%3E%3Cg fill='%235a1729' stroke='%23d8b76b' stroke-opacity='.8' stroke-width='1.1'%3E%3Cpath d='M37 39c-13 9-13 19 0 26 13-7 13-17 0-26Zm104 16c-13 9-13 19 0 26 13-7 13-17 0-26Zm156-20c-13 9-13 19 0 26 13-7 13-17 0-26Zm175 29c-13 9-13 19 0 26 13-7 13-17 0-26Zm175-29c-13 9-13 19 0 26 13-7 13-17 0-26Zm156 20c-13 9-13 19 0 26 13-7 13-17 0-26Zm80-16c-13 9-13 19 0 26 13-7 13-17 0-26Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cover-button { justify-content:center; gap:clamp(28px,7vh,54px); }
+    .cover-button::after { content:none; }
+    .cover-arabic { margin:0; }
+    .cover-logo { width:clamp(62px,16vw,82px); height:clamp(100px,16vh,126px); }
+    .cover-copy,.tap-hint,.flower-cover { display:none !important; }
+    .hero::after { height:110px; }
+    .section::after,.closing::after { height:76px; }
+    @media (max-width:560px) {
+      .cover-button { gap:clamp(24px,6vh,42px); }
+      .cover-logo { width:58px; height:94px; }
+      .hero::after { height:86px; }
+      .section::after,.closing::after { height:64px; }
+    }
   </style>
 </head>
 <body>
   <div class="cover-screen" id="coverScreen">
     <div class="door-transition" aria-hidden="true"><span class="door-panel door-panel-left"></span><span class="door-panel door-panel-right"></span></div>
     <button class="cover-button" id="openInvitation" type="button" aria-label="Open the invitation">
-      <img class="flower-ornament flower-cover" src="../assets/burgundy-flower-cutout.png" alt="" aria-hidden="true">
       <span class="cover-arabic" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>
       <img class="cover-logo" src="../assets/ribbon-logo-beige.svg" alt="Sadath and Esha ribbon emblem">
-      <span class="cover-copy">
-        <span class="cover-kicker">Come celebrate the love that brought us here</span>
-        <span class="cover-names"><span class="cover-name-line">SADATH FARIZ</span><span class="cover-amp">&amp;</span><span class="cover-name-line">ESHA SABEESH IBRAHIM</span></span>
-        <span class="cover-date">31 · 01 · 2027</span>
-        <span class="cover-tagline">A love-led union, blessed by family.</span>
-      </span>
-      <span class="tap-hint">Tap to open</span>
     </button>
   </div>
 
@@ -389,7 +400,7 @@
           <h3>Esha Sabeesh Ibrahim</h3>
           <p>Daughter of Sabeesh Ibrahim and Kiran Latheef</p>
           <div class="divider"></div>
-          <p style="margin-top:22px">Granddaughter of Late PM Ibrahim Kutty and Late Safari Beevi, and Abdul Latheef and Rasheeda Beevi</p>
+          <p style="margin-top:22px">Granddaughter of Late Haji PM Ibrahim Kutty and Late Hajjiya Safara Beevi, and Haji Abdul Latheef and Hajjiya Rasheeda Beevi</p>
         </article>
       </div>
     </section>
