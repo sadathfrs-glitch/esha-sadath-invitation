@@ -350,13 +350,14 @@
     .tap-hint { display:inline-flex !important; position:absolute; z-index:2; left:50%; bottom:clamp(30px,7vh,54px); transform:translateX(-50%); align-items:center; gap:11px; margin:0; color:var(--cream); font-family:var(--sans); font-size:.65rem; letter-spacing:.24em; white-space:nowrap; }
     .tap-hint::after { content:"↗"; font-size:1rem; color:var(--gold); animation:nudge 1.8s ease-in-out infinite; }
     .petal-rain { position:fixed; z-index:8; inset:0; overflow:hidden; pointer-events:none; }
+    .cover-petal-rain { z-index:2; }
     .petal-rain i { position:absolute; top:-12vh; left:var(--x); width:var(--size); height:calc(var(--size) * .68); border:1px solid rgba(242,220,167,.68); border-radius:78% 8% 78% 8%; background:radial-gradient(ellipse at 30% 30%,#f0dba8 0%,#d8b76b 48%,#7a263b 100%); opacity:.78; box-shadow:0 0 7px rgba(216,183,107,.28); animation:petal-fall var(--duration) linear var(--delay) infinite; }
     @keyframes petal-fall { 0% { transform:translate3d(0,-12vh,0) rotate(0deg); } 100% { transform:translate3d(var(--drift),112vh,0) rotate(680deg); } }
     @media (max-width:560px) { .tap-hint { bottom:clamp(25px,6vh,42px); font-size:.62rem; } .petal-rain i { width:calc(var(--size) * .86); } }
     .cover-button::after { content:none; }
     .cover-arabic { margin:0; }
     .cover-logo { width:clamp(62px,16vw,82px); height:clamp(100px,16vh,126px); }
-    .cover-copy,.tap-hint,.flower-cover { display:none !important; }
+    .cover-copy,.flower-cover { display:none !important; }
     .hero::after { height:110px; }
     .section::after,.closing::after { height:76px; }
     @media (max-width:560px) {
@@ -370,6 +371,9 @@
 <body>
   <div class="cover-screen" id="coverScreen">
     <div class="door-transition" aria-hidden="true"><span class="door-panel door-panel-left"></span><span class="door-panel door-panel-right"></span></div>
+    <div class="petal-rain cover-petal-rain" aria-hidden="true">
+      <i style="--x:4%;--size:13px;--duration:13s;--delay:-7s;--drift:8vw"></i><i style="--x:12%;--size:10px;--duration:16s;--delay:-2s;--drift:-5vw"></i><i style="--x:21%;--size:12px;--duration:14s;--delay:-11s;--drift:7vw"></i><i style="--x:31%;--size:9px;--duration:17s;--delay:-5s;--drift:-8vw"></i><i style="--x:42%;--size:13px;--duration:15s;--delay:-13s;--drift:6vw"></i><i style="--x:52%;--size:10px;--duration:12s;--delay:-3s;--drift:-7vw"></i><i style="--x:62%;--size:12px;--duration:16s;--delay:-9s;--drift:5vw"></i><i style="--x:72%;--size:9px;--duration:14s;--delay:-1s;--drift:-6vw"></i><i style="--x:82%;--size:13px;--duration:18s;--delay:-12s;--drift:7vw"></i><i style="--x:92%;--size:10px;--duration:13s;--delay:-6s;--drift:-5vw"></i>
+    </div>
     <button class="cover-button" id="openInvitation" type="button" aria-label="Open the invitation">
       <span class="cover-arabic" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>
       <img class="cover-logo" src="../assets/ribbon-logo-beige.svg" alt="Sadath and Esha ribbon emblem">
